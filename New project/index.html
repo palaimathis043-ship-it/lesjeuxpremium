@@ -1,0 +1,2317 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les Jeux Premium</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #08090c;
+  --panel: #111319;
+  --panel-soft: rgba(255, 255, 255, 0.055);
+  --text: #f5f2eb;
+  --muted: #aaa39a;
+  --gold: #d7b46a;
+  --coral: #e46d57;
+  --cyan: #68d8d6;
+  --violet: #8c7dff;
+  --line: rgba(255, 255, 255, 0.11);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.46);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    linear-gradient(120deg, rgba(215, 180, 106, 0.12), transparent 26%),
+    radial-gradient(circle at 86% 8%, rgba(104, 216, 214, 0.16), transparent 25%),
+    linear-gradient(180deg, #08090c 0%, #111014 46%, #07080b 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 18px 0;
+  backdrop-filter: blur(18px);
+}
+
+.brand,
+.nav,
+.ghost-button {
+  border: 1px solid var(--line);
+  background: rgba(8, 9, 12, 0.62);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  color: #130f0a;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.nav a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ghost-button,
+.primary-button,
+.text-button,
+.card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ghost-button {
+  padding: 0 18px;
+  color: var(--text);
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-button {
+  border-color: rgba(215, 180, 106, 0.38);
+  color: var(--gold);
+}
+
+main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 470px);
+  gap: 52px;
+  align-items: center;
+  min-height: calc(100vh - 84px);
+  padding: 42px 0 78px;
+}
+
+.kicker {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 740px;
+  margin-bottom: 22px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(46px, 7vw, 86px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+.hero-text {
+  max-width: 640px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-button {
+  min-width: 178px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  color: #130f0a;
+  font-weight: 900;
+  box-shadow: 0 18px 42px rgba(228, 109, 87, 0.2);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.text-button {
+  min-width: 132px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.showcase {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 22%),
+    #101116;
+  box-shadow: var(--shadow);
+}
+
+.showcase-top {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.showcase-top span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.orbit-board {
+  position: absolute;
+  inset: 58px 18px 18px;
+  overflow: hidden;
+  border-radius: 6px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 40% 35%, rgba(140, 125, 255, 0.22), transparent 28%),
+    #0b0d12;
+  background-size: 34px 34px, 34px 34px, auto, auto;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 36px currentColor;
+}
+
+.orb-one {
+  width: 74px;
+  height: 74px;
+  left: 54px;
+  top: 88px;
+  background: var(--cyan);
+  color: var(--cyan);
+}
+
+.orb-two {
+  width: 122px;
+  height: 122px;
+  right: 38px;
+  top: 152px;
+  background: var(--coral);
+  color: var(--coral);
+}
+
+.orb-three {
+  width: 48px;
+  height: 48px;
+  left: 45%;
+  bottom: 70px;
+  background: var(--gold);
+  color: var(--gold);
+}
+
+.score-chip {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 9, 12, 0.72);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 96px;
+}
+
+.stats article,
+.roadmap,
+.studio {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.stats article {
+  padding: 22px;
+}
+
+.stats strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 28px;
+}
+
+.stats span {
+  color: var(--muted);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2,
+.roadmap h2,
+.studio h2 {
+  margin-bottom: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 96px;
+}
+
+.game-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101116;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+}
+
+.game-art {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+  background: #0b0d12;
+}
+
+.featured .game-art {
+  min-height: 280px;
+}
+
+.neon-rush {
+  background:
+    linear-gradient(145deg, transparent 45%, rgba(104, 216, 214, 0.22) 46%, transparent 56%),
+    linear-gradient(35deg, rgba(215, 180, 106, 0.24), transparent 42%),
+    #0b0d12;
+}
+
+.neon-rush span {
+  position: absolute;
+  width: 18px;
+  height: 84px;
+  border-radius: 999px;
+  background: var(--cyan);
+  box-shadow: 0 0 26px var(--cyan);
+  transform: rotate(28deg);
+}
+
+.neon-rush span:nth-child(1) {
+  left: 20%;
+  top: 26%;
+}
+
+.neon-rush span:nth-child(2) {
+  left: 46%;
+  top: 42%;
+  background: var(--gold);
+  box-shadow: 0 0 26px var(--gold);
+}
+
+.neon-rush span:nth-child(3) {
+  right: 18%;
+  top: 18%;
+  background: var(--coral);
+  box-shadow: 0 0 26px var(--coral);
+}
+
+.vault {
+  background:
+    radial-gradient(circle at center, rgba(215, 180, 106, 0.24), transparent 32%),
+    conic-gradient(from 30deg, rgba(255, 255, 255, 0.08), transparent, rgba(255, 255, 255, 0.08)),
+    #0b0d12;
+}
+
+.vault span:first-child {
+  position: absolute;
+  inset: 42px;
+  border: 2px solid rgba(215, 180, 106, 0.54);
+  border-radius: 50%;
+}
+
+.vault span:last-child {
+  position: absolute;
+  inset: 88px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 34px var(--gold);
+}
+
+.mirror {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 28px;
+  background: #0b0d12;
+}
+
+.mirror span {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(140, 125, 255, 0.36), rgba(104, 216, 214, 0.14));
+}
+
+.prism {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent),
+    #0b0d12;
+}
+
+.prism span {
+  border-radius: 8px;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.26);
+}
+
+.prism span:nth-child(1) {
+  background: var(--gold);
+}
+
+.prism span:nth-child(2) {
+  background: var(--cyan);
+}
+
+.prism span:nth-child(3) {
+  background: var(--coral);
+}
+
+.prism span:nth-child(4) {
+  background: var(--violet);
+}
+
+.game-info {
+  padding: 22px;
+}
+
+.game-tag {
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.game-info h3 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.game-info p:not(.game-tag) {
+  min-height: 72px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.card-button {
+  width: 100%;
+  padding: 0 16px;
+  border: 1px solid rgba(215, 180, 106, 0.42);
+  background: rgba(215, 180, 106, 0.11);
+  color: var(--text);
+  font-weight: 800;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.card-button:hover {
+  transform: translateY(-1px);
+  background: rgba(215, 180, 106, 0.18);
+}
+
+.play-section {
+  display: grid;
+  grid-template-columns: 0.68fr 1.32fr;
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 96px;
+}
+
+.play-copy,
+.play-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+}
+
+.play-copy {
+  padding: 34px;
+}
+
+.play-copy h2 {
+  margin-bottom: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.play-copy p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.play-panel {
+  overflow: hidden;
+  background: #101116;
+  box-shadow: var(--shadow);
+}
+
+.game-hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.game-hud div {
+  padding: 18px;
+  border-right: 1px solid var(--line);
+}
+
+.game-hud div:last-child {
+  border-right: 0;
+}
+
+.game-hud span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.game-hud strong {
+  font-size: clamp(22px, 4vw, 34px);
+}
+
+.rush-stage {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 70% 30%, rgba(104, 216, 214, 0.18), transparent 26%),
+    #090b10;
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}
+
+.rush-target {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: none;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 35% 32%, #ffffff 0 7%, transparent 8%),
+    radial-gradient(circle, var(--cyan) 0 38%, rgba(104, 216, 214, 0.34) 39% 58%, transparent 59%);
+  box-shadow:
+    0 0 0 10px rgba(104, 216, 214, 0.08),
+    0 0 34px rgba(104, 216, 214, 0.9);
+  transform: translate(-50%, -50%);
+  transition: filter 120ms ease, box-shadow 120ms ease;
+}
+
+.rush-target.is-active {
+  display: block;
+}
+
+.rush-target:hover {
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 0 14px rgba(104, 216, 214, 0.1),
+    0 0 48px rgba(104, 216, 214, 0.95);
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 26px;
+  text-align: center;
+  background: rgba(7, 8, 11, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+.game-overlay.is-visible {
+  display: grid;
+}
+
+.game-overlay strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 500;
+}
+
+.game-overlay span {
+  max-width: 34ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.vault-stage,
+.mirror-stage,
+.prism-stage {
+  min-height: 430px;
+  padding: 26px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    #090b10;
+  background-size: 32px 32px;
+}
+
+.vault-stage,
+.prism-stage {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+}
+
+.vault-dial {
+  --scanner-angle: 0deg;
+  position: relative;
+  width: min(74vw, 280px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(215, 180, 106, 0.3);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #101116 0 42%, transparent 43%),
+    conic-gradient(from -18deg, rgba(215, 180, 106, 0.95) 0 36deg, rgba(255, 255, 255, 0.05) 36deg 360deg);
+  box-shadow:
+    inset 0 0 38px rgba(0, 0, 0, 0.46),
+    0 0 54px rgba(215, 180, 106, 0.12);
+}
+
+.vault-dial::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(8, 9, 12, 0.88);
+}
+
+.vault-zone {
+  position: absolute;
+  inset: 14px;
+  border: 2px solid rgba(215, 180, 106, 0.28);
+  border-radius: 50%;
+}
+
+.vault-scanner {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 2;
+  width: 46%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cyan);
+  box-shadow: 0 0 26px rgba(104, 216, 214, 0.9);
+  transform: translateY(-50%) rotate(var(--scanner-angle));
+  transform-origin: left center;
+}
+
+.vault-readout {
+  min-height: 27px;
+  color: var(--muted);
+  font-weight: 800;
+  text-align: center;
+}
+
+.mirror-stage {
+  display: grid;
+  grid-template-columns: minmax(260px, 390px);
+  justify-content: center;
+  align-content: center;
+  gap: 20px;
+}
+
+.mirror-board,
+.prism-board {
+  display: grid;
+  gap: 12px;
+}
+
+.mirror-board {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.mirror-tile,
+.prism-tile {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.065);
+  transition: transform 140ms ease, filter 140ms ease, background 140ms ease;
+}
+
+.mirror-tile {
+  aspect-ratio: 1;
+}
+
+.mirror-tile.is-lit {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  box-shadow: 0 0 30px rgba(104, 216, 214, 0.55);
+}
+
+.mirror-tile:hover,
+.prism-tile:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.mirror-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mirror-control span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.prism-prompt {
+  text-align: center;
+}
+
+.prism-prompt span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.prism-prompt strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 500;
+}
+
+.prism-board {
+  width: min(100%, 520px);
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+}
+
+.prism-tile {
+  min-height: 120px;
+  color: #0c0d10;
+  font-weight: 900;
+}
+
+.prism-tile.is-correct {
+  box-shadow: 0 0 0 4px rgba(215, 180, 106, 0.2), 0 0 34px currentColor;
+}
+
+.roadmap {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 34px;
+  margin-bottom: 16px;
+  padding: 34px;
+}
+
+.roadmap ol {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.studio {
+  margin-bottom: 70px;
+  padding: 34px;
+}
+
+.studio p:last-child {
+  max-width: 780px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(360px, calc(100% - 40px));
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 19, 25, 0.94);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5, 6, 9, 0.76);
+  backdrop-filter: blur(14px);
+}
+
+.modal.is-visible {
+  display: grid;
+}
+
+.modal-panel {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: min(760px, calc(100vh - 44px));
+  overflow: auto;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 19, 25, 0.96);
+  box-shadow: var(--shadow);
+}
+
+.modal-panel h2 {
+  margin-bottom: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+}
+
+.modal-panel p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal-panel label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.modal-panel input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.modal-panel input:focus {
+  outline: 2px solid rgba(215, 180, 106, 0.42);
+  outline-offset: 2px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.admin-panel {
+  width: min(100%, 780px);
+}
+
+.admin-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.admin-player {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.admin-player strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.admin-player span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-player button {
+  min-height: 40px;
+  border: 1px solid rgba(215, 180, 106, 0.42);
+  border-radius: 999px;
+  padding: 0 16px;
+  cursor: pointer;
+  background: rgba(215, 180, 106, 0.11);
+  color: var(--text);
+  font-weight: 900;
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .account-actions {
+    margin-left: auto;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 42px;
+  }
+
+  .showcase {
+    min-height: 430px;
+  }
+
+  .stats,
+  .games-grid,
+  .play-section,
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+
+  .game-hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .game-hud div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .game-hud div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    background:
+      linear-gradient(120deg, rgba(215, 180, 106, 0.1), transparent 32%),
+      linear-gradient(180deg, #08090c 0%, #111014 52%, #07080b 100%);
+  }
+
+  .topbar,
+  main {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .ghost-button {
+    padding: 0 14px;
+  }
+
+  .account-actions {
+    width: 100%;
+  }
+
+  .account-actions .ghost-button {
+    flex: 1;
+  }
+
+  .nav a {
+    flex: 1;
+    text-align: center;
+    padding-inline: 8px;
+  }
+
+  .hero {
+    gap: 32px;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .showcase {
+    min-height: 360px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .game-info p:not(.game-tag) {
+    min-height: auto;
+  }
+
+  .rush-stage {
+    min-height: 340px;
+  }
+
+  .vault-stage,
+  .mirror-stage,
+  .prism-stage {
+    min-height: 360px;
+    padding: 20px;
+  }
+
+  .rush-target {
+    width: 62px;
+    height: 62px;
+  }
+
+  .mirror-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mirror-control .primary-button,
+  .prism-stage .primary-button,
+  .vault-stage .primary-button {
+    width: 100%;
+  }
+
+  .prism-board {
+    grid-template-columns: 1fr;
+  }
+
+  .prism-tile {
+    min-height: 74px;
+  }
+
+  .roadmap,
+  .studio {
+    padding: 24px;
+  }
+
+  .modal-panel {
+    padding: 26px 20px;
+  }
+
+  .admin-player {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Les Jeux Premium">
+      <span class="brand-mark">L</span>
+      <span>Les Jeux Premium</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#jeux">Jeux</a>
+      <a href="#classements">Classements</a>
+      <a href="#studio">Studio</a>
+    </nav>
+
+    <div class="account-actions">
+      <button class="ghost-button admin-button" type="button" data-open-admin hidden>Admin</button>
+      <button class="ghost-button" type="button" data-login-button>Connexion</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">lesjeuxpremium.com</p>
+        <h1 id="hero-title">Des mini-jeux rapides, beaux et addictifs.</h1>
+        <p class="hero-text">
+          Une arcade web elegante pour publier des mini-jeux rapides, tester des concepts,
+          creer des classements et faire grandir une vraie plateforme.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="#jeux">Explorer les jeux</a>
+          <a class="text-button" href="#studio">Voir la vision</a>
+        </div>
+      </div>
+
+      <div class="showcase" aria-label="Apercu de l'interface arcade">
+        <div class="showcase-top">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="orbit-board">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="orb orb-three"></div>
+          <div class="score-chip">Score 12 840</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Points forts">
+      <article>
+        <strong>01</strong>
+        <span>Premier jeu deja integre</span>
+      </article>
+      <article>
+        <strong>100%</strong>
+        <span>Jouable dans le navigateur</span>
+      </article>
+      <article>
+        <strong>Pro</strong>
+        <span>Design propre pour une future marque</span>
+      </article>
+    </section>
+
+    <section class="section-heading" id="jeux">
+      <p class="kicker">Catalogue</p>
+      <h2>Le catalogue premium</h2>
+    </section>
+
+    <section class="games-grid" aria-label="Catalogue de jeux">
+      <article class="game-card featured">
+        <div class="game-art neon-rush" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="game-info">
+          <p class="game-tag">Jouable maintenant</p>
+          <h3>Neon Rush</h3>
+          <p>Un reflex game rapide, parfait pour lancer la plateforme avec du score.</p>
+          <a class="card-button" href="#neon-rush-game">Jouer</a>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="game-art vault" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="game-info">
+          <p class="game-tag">Jouable maintenant</p>
+          <h3>Vault Breaker</h3>
+          <p>Un mini-jeu de timing avec combo, precision et recompenses visuelles.</p>
+          <a class="card-button" href="#vault-breaker-game">Jouer</a>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="game-art mirror" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="game-info">
+          <p class="game-tag">Jouable maintenant</p>
+          <h3>Mirror Grid</h3>
+          <p>Un puzzle court, propre, facile a rejouer et interessant pour un leaderboard.</p>
+          <a class="card-button" href="#mirror-grid-game">Jouer</a>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="game-art prism" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="game-info">
+          <p class="game-tag">Jouable maintenant</p>
+          <h3>Prism Match</h3>
+          <p>Un jeu de reflexe couleur, simple a lancer et parfait pour des sessions rapides.</p>
+          <a class="card-button" href="#prism-match-game">Jouer</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="play-section" id="neon-rush-game" aria-labelledby="neon-rush-title">
+      <div class="play-copy">
+        <p class="kicker">Premier jeu</p>
+        <h2 id="neon-rush-title">Neon Rush</h2>
+        <p>
+          Clique la cible lumineuse avant la fin du chrono. Plus tu enchaines vite,
+          plus ton combo monte.
+        </p>
+      </div>
+
+      <div class="play-panel" data-neon-game>
+        <div class="game-hud" aria-label="Statistiques de partie">
+          <div>
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div>
+            <span>Temps</span>
+            <strong data-time>30</strong>
+          </div>
+          <div>
+            <span>Combo</span>
+            <strong data-combo>x1</strong>
+          </div>
+          <div>
+            <span>Record</span>
+            <strong data-best>0</strong>
+          </div>
+        </div>
+
+        <div class="rush-stage" data-stage>
+          <button class="rush-target" type="button" data-target aria-label="Cible Neon Rush"></button>
+          <div class="game-overlay is-visible" data-overlay>
+            <strong>Neon Rush</strong>
+            <span>30 secondes pour faire le meilleur score.</span>
+            <button type="button" class="primary-button" data-start-game>Commencer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="play-section" id="vault-breaker-game" aria-labelledby="vault-breaker-title">
+      <div class="play-copy">
+        <p class="kicker">Jeu de timing</p>
+        <h2 id="vault-breaker-title">Vault Breaker</h2>
+        <p>
+          Appuie au moment ou le scanner traverse la zone doree. Plus ta precision est bonne,
+          plus le coffre rapporte.
+        </p>
+      </div>
+
+      <div class="play-panel" data-vault-game>
+        <div class="game-hud" aria-label="Statistiques Vault Breaker">
+          <div>
+            <span>Score</span>
+            <strong data-vault-score>0</strong>
+          </div>
+          <div>
+            <span>Coffres</span>
+            <strong data-vault-locks>0</strong>
+          </div>
+          <div>
+            <span>Combo</span>
+            <strong data-vault-combo>x1</strong>
+          </div>
+          <div>
+            <span>Record</span>
+            <strong data-vault-best>0</strong>
+          </div>
+        </div>
+
+        <div class="vault-stage">
+          <div class="vault-dial" aria-hidden="true">
+            <span class="vault-zone"></span>
+            <span class="vault-scanner" data-vault-scanner></span>
+          </div>
+          <div class="vault-readout" data-vault-readout>Frappe la zone doree.</div>
+          <button type="button" class="primary-button" data-vault-action>Demarrer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="play-section" id="mirror-grid-game" aria-labelledby="mirror-grid-title">
+      <div class="play-copy">
+        <p class="kicker">Jeu de memoire</p>
+        <h2 id="mirror-grid-title">Mirror Grid</h2>
+        <p>
+          Memorise la sequence lumineuse, puis reproduis-la. Chaque niveau ajoute une case
+          et fait grimper ton score.
+        </p>
+      </div>
+
+      <div class="play-panel" data-mirror-game>
+        <div class="game-hud" aria-label="Statistiques Mirror Grid">
+          <div>
+            <span>Niveau</span>
+            <strong data-mirror-level>1</strong>
+          </div>
+          <div>
+            <span>Score</span>
+            <strong data-mirror-score>0</strong>
+          </div>
+          <div>
+            <span>Serie</span>
+            <strong data-mirror-step>0/0</strong>
+          </div>
+          <div>
+            <span>Record</span>
+            <strong data-mirror-best>0</strong>
+          </div>
+        </div>
+
+        <div class="mirror-stage">
+          <div class="mirror-board" data-mirror-board aria-label="Grille Mirror Grid"></div>
+          <div class="mirror-control">
+            <span data-mirror-status>Observe la sequence.</span>
+            <button type="button" class="primary-button" data-mirror-start>Commencer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="play-section" id="prism-match-game" aria-labelledby="prism-match-title">
+      <div class="play-copy">
+        <p class="kicker">Jeu de reflexe</p>
+        <h2 id="prism-match-title">Prism Match</h2>
+        <p>
+          Clique la couleur demandee avant la fin du temps. Les bonnes reponses rapides
+          construisent le combo.
+        </p>
+      </div>
+
+      <div class="play-panel" data-prism-game>
+        <div class="game-hud" aria-label="Statistiques Prism Match">
+          <div>
+            <span>Score</span>
+            <strong data-prism-score>0</strong>
+          </div>
+          <div>
+            <span>Temps</span>
+            <strong data-prism-time>45</strong>
+          </div>
+          <div>
+            <span>Combo</span>
+            <strong data-prism-combo>x1</strong>
+          </div>
+          <div>
+            <span>Record</span>
+            <strong data-prism-best>0</strong>
+          </div>
+        </div>
+
+        <div class="prism-stage">
+          <div class="prism-prompt">
+            <span>Couleur cible</span>
+            <strong data-prism-target>Or</strong>
+          </div>
+          <div class="prism-board" data-prism-board aria-label="Choix de couleurs"></div>
+          <button type="button" class="primary-button" data-prism-start>Commencer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="classements">
+      <div>
+        <p class="kicker">Evolution</p>
+        <h2>La suite logique</h2>
+      </div>
+      <ol>
+        <li>Ajouter plusieurs jeux courts autour du meme systeme.</li>
+        <li>Transformer les records locaux en classements en ligne.</li>
+        <li>Passer aux comptes et classements en ligne.</li>
+        <li>Tester une monetisation propre sans casser l'experience.</li>
+      </ol>
+    </section>
+
+    <section class="studio" id="studio">
+      <p class="kicker">Business</p>
+      <h2>Un site qui peut devenir un produit.</h2>
+      <p>
+        Le modele peut commencer simple : nouveaux jeux regulierement, partage de score,
+        pages sponsorisees plus tard, puis options premium si la communaute accroche.
+      </p>
+    </section>
+  </main>
+
+  <div class="modal" data-login-modal aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="modal-close" type="button" data-close-login aria-label="Fermer">x</button>
+      <p class="kicker">Compte joueur</p>
+      <h2 id="login-title">Connexion rapide</h2>
+      <p>Entre un pseudo pour sauvegarder tes records sur cet appareil.</p>
+      <label>
+        Pseudo
+        <input type="text" data-login-name maxlength="18" placeholder="Ex: JulienPro">
+      </label>
+      <label>
+        Code admin
+        <input type="password" data-admin-code placeholder="Seulement pour toi">
+      </label>
+      <button class="primary-button" type="button" data-save-login>Se connecter</button>
+    </div>
+  </div>
+
+  <div class="modal" data-admin-modal aria-hidden="true">
+    <div class="modal-panel admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <button class="modal-close" type="button" data-close-admin aria-label="Fermer">x</button>
+      <p class="kicker">Panel proprietaire</p>
+      <h2 id="admin-title">Administration</h2>
+      <p>Vue locale des joueurs, records et bans. La prochaine etape sera de brancher ca a Netlify pour le rendre global.</p>
+      <div class="admin-list" data-admin-list></div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+const toast = document.querySelector(".toast");
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 2600);
+}
+
+function readBest(key) {
+  return Number(localStorage.getItem(key) || 0);
+}
+
+function saveBest(key, value) {
+  localStorage.setItem(key, String(value));
+}
+
+const playerStoreKey = "les-jeux-premium-players";
+const sessionStoreKey = "les-jeux-premium-session";
+const adminSessionKey = "les-jeux-premium-admin-password";
+const apiBase = "/.netlify/functions";
+let currentPlayer = null;
+let isAdmin = false;
+let adminPassword = sessionStorage.getItem(adminSessionKey) || "";
+
+function canUseRemoteApi() {
+  return location.protocol === "https:" || location.protocol === "http:";
+}
+
+async function apiRequest(path, options = {}) {
+  if (!canUseRemoteApi()) {
+    throw new Error("API Netlify indisponible en fichier local");
+  }
+
+  const response = await fetch(`${apiBase}/${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+  });
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Erreur API");
+  }
+
+  return data;
+}
+
+const loginButton = document.querySelector("[data-login-button]");
+const adminButton = document.querySelector("[data-open-admin]");
+const loginModal = document.querySelector("[data-login-modal]");
+const adminModal = document.querySelector("[data-admin-modal]");
+const loginNameInput = document.querySelector("[data-login-name]");
+const adminCodeInput = document.querySelector("[data-admin-code]");
+const adminList = document.querySelector("[data-admin-list]");
+
+function readPlayers() {
+  try {
+    return JSON.parse(localStorage.getItem(playerStoreKey) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function writePlayers(players) {
+  localStorage.setItem(playerStoreKey, JSON.stringify(players));
+}
+
+function cleanPseudo(value) {
+  return value.trim().replace(/\s+/g, " ").slice(0, 18);
+}
+
+function getOrCreatePlayer(name) {
+  const players = readPlayers();
+
+  if (!players[name]) {
+    players[name] = {
+      pseudo: name,
+      banned: false,
+      scores: {},
+      joinedAt: new Date().toISOString(),
+    };
+    writePlayers(players);
+  }
+
+  return players[name];
+}
+
+function setModal(modal, visible) {
+  modal.classList.toggle("is-visible", visible);
+  modal.setAttribute("aria-hidden", visible ? "false" : "true");
+}
+
+function updateAccountUi() {
+  loginButton.textContent = currentPlayer ? currentPlayer : "Connexion";
+  adminButton.hidden = !isAdmin;
+}
+
+function restoreSession() {
+  const saved = localStorage.getItem(sessionStoreKey);
+  isAdmin = Boolean(adminPassword);
+
+  if (!saved) {
+    updateAccountUi();
+    return;
+  }
+
+  const players = readPlayers();
+  const player = players[saved];
+
+  if (player && !player.banned) {
+    currentPlayer = saved;
+  }
+
+  updateAccountUi();
+}
+
+function requirePlayer() {
+  if (!currentPlayer) {
+    setModal(loginModal, true);
+    showToast("Connecte-toi avec un pseudo pour enregistrer ton score.");
+    return false;
+  }
+
+  const players = readPlayers();
+
+  if (players[currentPlayer]?.banned) {
+    showToast("Ce pseudo est banni.");
+    return false;
+  }
+
+  return true;
+}
+
+function recordScore(gameName, score) {
+  if (!currentPlayer) {
+    return;
+  }
+
+  const players = readPlayers();
+  const player = players[currentPlayer] || getOrCreatePlayer(currentPlayer);
+  const previous = Number(player.scores?.[gameName] || 0);
+
+  player.scores = player.scores || {};
+  player.scores[gameName] = Math.max(previous, score);
+  player.lastSeenAt = new Date().toISOString();
+  players[currentPlayer] = player;
+  writePlayers(players);
+
+  if (canUseRemoteApi()) {
+    apiRequest("score", {
+      method: "POST",
+      body: JSON.stringify({ pseudo: currentPlayer, game: gameName, score }),
+    }).catch((error) => showToast(error.message));
+  }
+}
+
+async function renderAdminPanel() {
+  let entries = Object.values(readPlayers());
+
+  if (canUseRemoteApi()) {
+    try {
+      const data = await apiRequest("admin-players", {
+        headers: {
+          "x-admin-password": adminPassword,
+        },
+      });
+      entries = data.players || [];
+    } catch (error) {
+      adminList.innerHTML = `<p>${error.message}</p>`;
+      return;
+    }
+  }
+
+  if (!entries.length) {
+    adminList.innerHTML = "<p>Aucun joueur pour le moment.</p>";
+    return;
+  }
+
+  adminList.innerHTML = "";
+
+  entries
+    .sort((a, b) => a.pseudo.localeCompare(b.pseudo))
+    .forEach((player) => {
+      const row = document.createElement("article");
+      const scores = player.scores || {};
+      const scoreText = Object.entries(scores)
+        .map(([game, value]) => `${game}: ${value}`)
+        .join(" | ") || "Aucun score";
+
+      row.className = "admin-player";
+      row.innerHTML = `
+        <div>
+          <strong>${player.pseudo}${player.banned ? " - banni" : ""}</strong>
+          <span>${scoreText}</span>
+        </div>
+        <button type="button" data-admin-ban="${player.pseudo}" data-admin-banned="${player.banned ? "true" : "false"}">
+          ${player.banned ? "Deban" : "Ban"}
+        </button>
+      `;
+      adminList.append(row);
+    });
+}
+
+loginButton.addEventListener("click", () => {
+  loginNameInput.value = currentPlayer || "";
+  adminCodeInput.value = "";
+  setModal(loginModal, true);
+  loginNameInput.focus();
+});
+
+document.querySelector("[data-close-login]").addEventListener("click", () => {
+  setModal(loginModal, false);
+});
+
+document.querySelector("[data-save-login]").addEventListener("click", async () => {
+  const pseudo = cleanPseudo(loginNameInput.value);
+
+  if (pseudo.length < 3) {
+    showToast("Choisis un pseudo avec au moins 3 caracteres.");
+    return;
+  }
+
+  try {
+    if (canUseRemoteApi()) {
+      await apiRequest("session", {
+        method: "POST",
+        body: JSON.stringify({ pseudo }),
+      });
+    } else {
+      const player = getOrCreatePlayer(pseudo);
+
+      if (player.banned) {
+        showToast("Ce pseudo est banni.");
+        return;
+      }
+    }
+
+    currentPlayer = pseudo;
+    adminPassword = adminCodeInput.value;
+    isAdmin = Boolean(adminPassword);
+    localStorage.setItem(sessionStoreKey, pseudo);
+
+    if (adminPassword) {
+      sessionStorage.setItem(adminSessionKey, adminPassword);
+    } else {
+      sessionStorage.removeItem(adminSessionKey);
+    }
+
+    updateAccountUi();
+    setModal(loginModal, false);
+    showToast(isAdmin ? `Mode admin active : ${pseudo}` : `Connecte : ${pseudo}`);
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+adminButton.addEventListener("click", async () => {
+  await renderAdminPanel();
+  setModal(adminModal, true);
+});
+
+document.querySelector("[data-close-admin]").addEventListener("click", () => {
+  setModal(adminModal, false);
+});
+
+adminList.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-admin-ban]");
+
+  if (!button) {
+    return;
+  }
+
+  const pseudo = button.dataset.adminBan;
+  const nextBanned = button.dataset.adminBanned !== "true";
+  const players = readPlayers();
+
+  if (!players[pseudo]) {
+    players[pseudo] = { pseudo, banned: false, scores: {} };
+  }
+
+  try {
+    if (canUseRemoteApi()) {
+      await apiRequest("admin-ban", {
+        method: "POST",
+        body: JSON.stringify({ adminPassword, pseudo, banned: nextBanned }),
+      });
+    }
+
+    players[pseudo].banned = nextBanned;
+    writePlayers(players);
+
+    if (players[pseudo].banned && currentPlayer === pseudo) {
+      currentPlayer = null;
+      localStorage.removeItem(sessionStoreKey);
+      updateAccountUi();
+    }
+
+    await renderAdminPanel();
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-game]");
+
+  if (button) {
+    const name = button.dataset.game;
+    showToast(`${name} arrive dans la prochaine selection.`);
+  }
+});
+
+function setupNeonRush() {
+  const neonGame = document.querySelector("[data-neon-game]");
+
+  if (!neonGame) {
+    return;
+  }
+
+  const bestKey = "les-jeux-premium-neon-rush-best";
+  const stage = neonGame.querySelector("[data-stage]");
+  const target = neonGame.querySelector("[data-target]");
+  const overlay = neonGame.querySelector("[data-overlay]");
+  const startButton = neonGame.querySelector("[data-start-game]");
+  const scoreValue = neonGame.querySelector("[data-score]");
+  const timeValue = neonGame.querySelector("[data-time]");
+  const comboValue = neonGame.querySelector("[data-combo]");
+  const bestValue = neonGame.querySelector("[data-best]");
+
+  let score = 0;
+  let time = 30;
+  let combo = 1;
+  let running = false;
+  let timer;
+  let bestScore = readBest(bestKey);
+
+  bestValue.textContent = bestScore;
+
+  function updateHud() {
+    scoreValue.textContent = score;
+    timeValue.textContent = time;
+    comboValue.textContent = `x${combo}`;
+    bestValue.textContent = bestScore;
+  }
+
+  function moveTarget() {
+    const targetSize = target.offsetWidth || 72;
+    const stageBox = stage.getBoundingClientRect();
+    const padding = targetSize / 2 + 12;
+    const x = padding + Math.random() * Math.max(1, stageBox.width - padding * 2);
+    const y = padding + Math.random() * Math.max(1, stageBox.height - padding * 2);
+
+    target.style.left = `${x}px`;
+    target.style.top = `${y}px`;
+  }
+
+  function endGame() {
+    running = false;
+    clearInterval(timer);
+    target.classList.remove("is-active");
+    recordScore("Neon Rush", score);
+
+    if (score > bestScore) {
+      bestScore = score;
+      saveBest(bestKey, bestScore);
+      showToast(`Nouveau record Neon Rush : ${bestScore} points.`);
+    }
+
+    overlay.querySelector("strong").textContent = "Partie terminee";
+    overlay.querySelector("span").textContent = `Score final : ${score}. Record : ${bestScore}.`;
+    startButton.textContent = "Rejouer";
+    overlay.classList.add("is-visible");
+    updateHud();
+  }
+
+  function startGame() {
+    if (!requirePlayer()) {
+      return;
+    }
+
+    score = 0;
+    time = 30;
+    combo = 1;
+    running = true;
+    overlay.classList.remove("is-visible");
+    target.classList.add("is-active");
+    updateHud();
+    moveTarget();
+
+    clearInterval(timer);
+    timer = setInterval(() => {
+      time -= 1;
+      updateHud();
+
+      if (time <= 0) {
+        endGame();
+      }
+    }, 1000);
+  }
+
+  startButton.addEventListener("click", startGame);
+
+  target.addEventListener("click", () => {
+    if (!running) {
+      return;
+    }
+
+    score += 100 * combo;
+    combo = Math.min(combo + 1, 9);
+    updateHud();
+    moveTarget();
+  });
+}
+
+function setupVaultBreaker() {
+  const game = document.querySelector("[data-vault-game]");
+
+  if (!game) {
+    return;
+  }
+
+  const bestKey = "les-jeux-premium-vault-breaker-best";
+  const dial = game.querySelector(".vault-dial");
+  const action = game.querySelector("[data-vault-action]");
+  const readout = game.querySelector("[data-vault-readout]");
+  const scoreValue = game.querySelector("[data-vault-score]");
+  const locksValue = game.querySelector("[data-vault-locks]");
+  const comboValue = game.querySelector("[data-vault-combo]");
+  const bestValue = game.querySelector("[data-vault-best]");
+
+  let score = 0;
+  let locks = 0;
+  let combo = 1;
+  let angle = 210;
+  let speed = 2.7;
+  let running = false;
+  let rafId;
+  let best = readBest(bestKey);
+
+  bestValue.textContent = best;
+
+  function updateHud() {
+    scoreValue.textContent = score;
+    locksValue.textContent = `${locks}/12`;
+    comboValue.textContent = `x${combo}`;
+    bestValue.textContent = best;
+  }
+
+  function animate() {
+    if (!running) {
+      return;
+    }
+
+    angle = (angle + speed) % 360;
+    dial.style.setProperty("--scanner-angle", `${angle}deg`);
+    rafId = requestAnimationFrame(animate);
+  }
+
+  function finish() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    action.textContent = "Rejouer";
+    recordScore("Vault Breaker", score);
+
+    if (score > best) {
+      best = score;
+      saveBest(bestKey, best);
+      showToast(`Nouveau record Vault Breaker : ${best} points.`);
+    }
+
+    readout.textContent = `Termine : ${score} points. Record : ${best}.`;
+    updateHud();
+  }
+
+  function start() {
+    if (!requirePlayer()) {
+      return;
+    }
+
+    score = 0;
+    locks = 0;
+    combo = 1;
+    angle = 210;
+    speed = 2.7;
+    running = true;
+    action.textContent = "Percer";
+    readout.textContent = "Frappe la zone doree.";
+    updateHud();
+    cancelAnimationFrame(rafId);
+    animate();
+  }
+
+  function strike() {
+    const distance = Math.min(Math.abs(angle), 360 - Math.abs(angle));
+    let points = 0;
+
+    if (distance <= 8) {
+      points = 450;
+      readout.textContent = "Parfait.";
+    } else if (distance <= 18) {
+      points = 260;
+      readout.textContent = "Ouverture nette.";
+    } else if (distance <= 34) {
+      points = 110;
+      readout.textContent = "Ca passe.";
+    } else {
+      combo = 1;
+      readout.textContent = "Rate. Reprends le rythme.";
+      updateHud();
+      return;
+    }
+
+    score += points * combo;
+    combo = Math.min(combo + 1, 8);
+    locks += 1;
+    speed += 0.22;
+    updateHud();
+
+    if (locks >= 12) {
+      finish();
+    }
+  }
+
+  action.addEventListener("click", () => {
+    if (!running) {
+      start();
+      return;
+    }
+
+    strike();
+  });
+
+  updateHud();
+}
+
+function setupMirrorGrid() {
+  const game = document.querySelector("[data-mirror-game]");
+
+  if (!game) {
+    return;
+  }
+
+  const bestKey = "les-jeux-premium-mirror-grid-best";
+  const board = game.querySelector("[data-mirror-board]");
+  const startButton = game.querySelector("[data-mirror-start]");
+  const status = game.querySelector("[data-mirror-status]");
+  const levelValue = game.querySelector("[data-mirror-level]");
+  const scoreValue = game.querySelector("[data-mirror-score]");
+  const stepValue = game.querySelector("[data-mirror-step]");
+  const bestValue = game.querySelector("[data-mirror-best]");
+
+  let sequence = [];
+  let inputIndex = 0;
+  let level = 1;
+  let score = 0;
+  let accepting = false;
+  let best = readBest(bestKey);
+
+  bestValue.textContent = best;
+
+  for (let index = 0; index < 9; index += 1) {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "mirror-tile";
+    tile.dataset.tile = String(index);
+    tile.setAttribute("aria-label", `Case ${index + 1}`);
+    board.append(tile);
+  }
+
+  const tiles = [...board.querySelectorAll(".mirror-tile")];
+
+  function updateHud() {
+    levelValue.textContent = level;
+    scoreValue.textContent = score;
+    stepValue.textContent = `${inputIndex}/${sequence.length}`;
+    bestValue.textContent = best;
+  }
+
+  function lightTile(index) {
+    tiles[index].classList.add("is-lit");
+    setTimeout(() => {
+      tiles[index].classList.remove("is-lit");
+    }, 360);
+  }
+
+  function playSequence() {
+    accepting = false;
+    inputIndex = 0;
+    updateHud();
+    status.textContent = "Observe.";
+
+    sequence.forEach((tileIndex, index) => {
+      setTimeout(() => lightTile(tileIndex), 620 * index + 260);
+    });
+
+    setTimeout(() => {
+      accepting = true;
+      status.textContent = "A toi.";
+    }, 620 * sequence.length + 260);
+  }
+
+  function nextLevel() {
+    level += 1;
+    score += 250 + sequence.length * 80;
+    sequence.push(Math.floor(Math.random() * 9));
+    updateHud();
+    playSequence();
+  }
+
+  function endGame() {
+    accepting = false;
+    startButton.textContent = "Rejouer";
+    recordScore("Mirror Grid", score);
+
+    if (score > best) {
+      best = score;
+      saveBest(bestKey, best);
+      showToast(`Nouveau record Mirror Grid : ${best} points.`);
+    }
+
+    status.textContent = `Partie terminee. Score : ${score}.`;
+    updateHud();
+  }
+
+  function start() {
+    if (!requirePlayer()) {
+      return;
+    }
+
+    sequence = [Math.floor(Math.random() * 9)];
+    inputIndex = 0;
+    level = 1;
+    score = 0;
+    startButton.textContent = "Rejouer";
+    updateHud();
+    playSequence();
+  }
+
+  board.addEventListener("click", (event) => {
+    const tile = event.target.closest("[data-tile]");
+
+    if (!tile || !accepting) {
+      return;
+    }
+
+    const value = Number(tile.dataset.tile);
+    lightTile(value);
+
+    if (value !== sequence[inputIndex]) {
+      endGame();
+      return;
+    }
+
+    inputIndex += 1;
+    updateHud();
+
+    if (inputIndex === sequence.length) {
+      accepting = false;
+      status.textContent = "Niveau valide.";
+      setTimeout(nextLevel, 700);
+    }
+  });
+
+  startButton.addEventListener("click", start);
+  updateHud();
+}
+
+function setupPrismMatch() {
+  const game = document.querySelector("[data-prism-game]");
+
+  if (!game) {
+    return;
+  }
+
+  const bestKey = "les-jeux-premium-prism-match-best";
+  const colors = [
+    { name: "Or", value: "#d7b46a" },
+    { name: "Cyan", value: "#68d8d6" },
+    { name: "Corail", value: "#e46d57" },
+    { name: "Violet", value: "#8c7dff" },
+  ];
+  const board = game.querySelector("[data-prism-board]");
+  const startButton = game.querySelector("[data-prism-start]");
+  const targetValue = game.querySelector("[data-prism-target]");
+  const scoreValue = game.querySelector("[data-prism-score]");
+  const timeValue = game.querySelector("[data-prism-time]");
+  const comboValue = game.querySelector("[data-prism-combo]");
+  const bestValue = game.querySelector("[data-prism-best]");
+
+  let score = 0;
+  let time = 45;
+  let combo = 1;
+  let running = false;
+  let targetColor = colors[0];
+  let timer;
+  let best = readBest(bestKey);
+
+  colors.forEach((color) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "prism-tile";
+    tile.dataset.color = color.name;
+    tile.style.background = color.value;
+    tile.style.color = "#101116";
+    tile.textContent = color.name;
+    board.append(tile);
+  });
+
+  const tiles = [...board.querySelectorAll(".prism-tile")];
+  bestValue.textContent = best;
+
+  function updateHud() {
+    scoreValue.textContent = score;
+    timeValue.textContent = time;
+    comboValue.textContent = `x${combo}`;
+    bestValue.textContent = best;
+  }
+
+  function chooseTarget() {
+    targetColor = colors[Math.floor(Math.random() * colors.length)];
+    targetValue.textContent = targetColor.name;
+    targetValue.style.color = targetColor.value;
+
+    tiles.forEach((tile) => {
+      tile.classList.toggle("is-correct", tile.dataset.color === targetColor.name);
+    });
+  }
+
+  function endGame() {
+    running = false;
+    clearInterval(timer);
+    startButton.textContent = "Rejouer";
+    recordScore("Prism Match", score);
+
+    if (score > best) {
+      best = score;
+      saveBest(bestKey, best);
+      showToast(`Nouveau record Prism Match : ${best} points.`);
+    } else {
+      showToast(`Prism Match termine : ${score} points.`);
+    }
+
+    updateHud();
+  }
+
+  function start() {
+    if (!requirePlayer()) {
+      return;
+    }
+
+    score = 0;
+    time = 45;
+    combo = 1;
+    running = true;
+    startButton.textContent = "En cours";
+    updateHud();
+    chooseTarget();
+
+    clearInterval(timer);
+    timer = setInterval(() => {
+      time -= 1;
+      updateHud();
+
+      if (time <= 0) {
+        endGame();
+      }
+    }, 1000);
+  }
+
+  board.addEventListener("click", (event) => {
+    const tile = event.target.closest("[data-color]");
+
+    if (!tile || !running) {
+      return;
+    }
+
+    if (tile.dataset.color === targetColor.name) {
+      score += 120 * combo;
+      combo = Math.min(combo + 1, 10);
+      chooseTarget();
+    } else {
+      combo = 1;
+      score = Math.max(0, score - 80);
+    }
+
+    updateHud();
+  });
+
+  startButton.addEventListener("click", () => {
+    if (!running) {
+      start();
+    }
+  });
+
+  chooseTarget();
+  updateHud();
+}
+
+restoreSession();
+setupNeonRush();
+setupVaultBreaker();
+setupMirrorGrid();
+setupPrismMatch();
+
+  </script>
+</body>
+</html>
+
